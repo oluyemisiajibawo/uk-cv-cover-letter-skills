@@ -1,10 +1,11 @@
-# Gemini skills
+# Gemini
 
-Gemini won't load a skill that contains script files, so this folder has Gemini-ready zips:
+Gemini won't load a skill that contains script files, so these zips are Gemini-ready (the CV skill has its two helper scripts removed; every rule is included).
 
-- `uk-cv-builder.zip` - the CV skill without its two helper scripts (all rules and references included)
-- `uk-cover-letter.zip` - the cover letter skill (it has no scripts, so it's identical to the main version)
+1. On a computer, go to **gemini.google.com** and open **Skills** in the sidebar.
+2. Click **Create > Upload** and upload `uk-cv-builder.zip`, then `uk-cover-letter.zip`.
+3. In a new chat, type `/` and pick the skill (for example `/uk-cv-builder`), then paste your CV and the job advert.
 
-**Install:** gemini.google.com > Skills > Create > Upload, then upload each zip.
+**Check it loaded:** the reply should end with a report (GAPS, PAGE TARGET, ATS SCORE, FACT-CHECK TABLE, QUESTIONS FOR YOU). If Gemini says it can't run scripts, you've uploaded the wrong zip.
 
-**Use:** start a chat, type `/` and pick the skill (for example `/uk-cv-builder`), then paste your CV and the job advert. If the reply doesn't end with a report (PAGE TARGET, ATS SCORE, FACT-CHECK TABLE), the skill didn't load.
+No Skills page? Use a Gem with the files in `instructions/` (Gems are being replaced by skills from November 2026).

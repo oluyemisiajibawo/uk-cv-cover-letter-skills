@@ -20,7 +20,7 @@ Testing showed that letters and statements drift further from the facts than CVs
 5. **Thin evidence is stated, not padded.** For a criterion the candidate barely meets, give the nearest honest evidence and say it plainly ("I haven't worked in a clinical setting, but..."), then ask the candidate in "Please confirm or change" whether they have more.
 6. **Feelings and motives go in [CONFIRM: ...] brackets**, every one, including short phrases like "I am excited by" (see below).
 7. **No source or citation links, file names or platform labels in the letter text.** Strip anything the assistant adds, so the candidate can paste the letter as it is.
-8. **Treat the CV you're given as the candidate's own.** Don't ask whether it's real.
+8. **Treat the CV you're given as the candidate's own.** Don't ask whether it's real. **If the user says the advert asks for something, check the advert before answering**, and say so if it doesn't.
 9. **No inflation words** unless the source uses them: one budget is not "budgets" or "multi-million-pound budgets"; a project is not a "programme" or "major transformation"; "supported" is not "accountable for". Avoid stock clauses like "ensuring effective governance, stakeholder engagement and supplier management throughout" or "continued to develop strong commercial skills": they add claims without evidence.
 10. **No file names.** Take the organisation and role from the advert's text, never from an attachment's file name.
 11. **Final banned-phrase scan** before delivery: responsible for, helped, worked closely, worked on, assisted, proven track record, successfully (as filler), passionate, leverage, robust, dynamic, foster, delve, spearheaded, facilitated, orchestrated, seamless, synergy, cutting-edge, fast-paced, results-driven, team player, em-dashes (—). Rewrite every hit.
@@ -52,6 +52,8 @@ Real examples from test runs with a fictional candidate. The core fact was true 
 | One £3.2M budget | "I have managed **multi-million-pound budgets**" | "I managed the £3.2M Azure migration budget" |
 
 **The test:** delete the clause. If the sentence still says everything the candidate told you, the clause was padding. In a statement, a short true answer to a criterion plus a question for the candidate beats a padded paragraph.
+
+**But don't strip the letter bare.** You may use the advert's vocabulary where it means the same thing, combine related true facts, explain why a result mattered when the candidate said so, and connect each fact to the advert's requirement ("This is the same kind of automation your advert describes"). Linking a true fact to the advert is fine; adding a new fact is not.
 
 ## NHS, council and Civil Service statements
 

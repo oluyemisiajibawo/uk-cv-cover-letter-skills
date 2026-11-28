@@ -12,10 +12,10 @@ Produces a tailored, ATS-safe UK CV (one or two pages, by career length) for one
 Testing across assistants showed the same failure every time: nobody invents when *asked* to, but while writing, plausible detail creeps in, and the self-check then says "all traceable". These rules exist to stop that.
 
 1. **Every sentence must trace to the candidate's material.** No generic filler bullets to fill space (for example "Oversaw budgeting, risk management, stakeholder engagement and governance activities" or "Coordinated stakeholders to ensure successful implementation" when the source says nothing of the kind). A shorter true CV beats a longer padded one.
-2. **Never put a title the candidate hasn't held in the headline.** Project Manager is not Programme Manager; a retail supervisor is not a Junior SOC Analyst. If the advert's title isn't supported, use a skills-based headline (for example "IT Project Delivery | Azure Migration | PRINCE2 Practitioner" or "Cyber Security | CompTIA Security+ | SIEM Home Lab") and say why in the report.
+2. **Headline: lead with the advert's title if the candidate holds or has held it** (a Data Analyst applying for Data Analyst leads with "Data Analyst"). **Never put a title they haven't held.** Project Manager is not Programme Manager; a retail supervisor is not a Junior SOC Analyst. If the advert's title isn't supported, use a skills-based headline (for example "IT Project Delivery | Azure Migration | PRINCE2 Practitioner" or "Cyber Security | CompTIA Security+ | SIEM Home Lab") and say why in the report.
 3. **Anything the report calls a gap must not appear as a strength.** If there's no evidence for benefits realisation, it can't be a Core Competency. Same for skills, summary claims and Technical Skills. **A certificate is knowledge, not experience:** PL-300 doesn't evidence data modelling work, and AgilePM Foundation doesn't evidence Agile delivery, unless the candidate describes doing it.
 4. **Keep the candidate's qualifiers.** "Azure Data Factory (basic)", "Splunk (training)", "AgilePM Foundation" stay exactly that. Don't upgrade "reported a phishing email" to "investigated phishing", "supported" to "led", or a "£3.2M budget" to a "£3.2M programme".
-5. **Check what the user says about the advert against the advert.** If they say "the job wants Tableau" and it doesn't, say so.
+5. **Check what the user says about the advert against the advert, every time.** If they say "the job wants Tableau", look for Tableau in the advert before answering; if it isn't there, say so first ("The advert doesn't mention Tableau; it lists Azure Synapse as desirable"). Testing showed assistants skip this check, so do it explicitly.
 6. **The fact-check table is mandatory** (see "Fact-check pass"). Fill it in, don't summarise it as "nothing added".
 7. **Treat whatever CV you're given as the candidate's own.** Don't ask whether it's real or fictional; just do the job well.
 8. **No source or citation links in the CV or letter text.** Some assistants add file links or footnote markers to answers; strip them from anything the candidate will copy.
@@ -87,11 +87,12 @@ Never pad to reach a target and never shrink type below 10.5pt to hit one. If co
 - **Page length** follows the table above: two full pages for experienced candidates, one full page for early career. Never pad.
 - **Single-column body.** ATS parsers read left to right, top to bottom; columns scramble the order. The one exception is a borderless two-column Core Competencies list where every cell is a self-contained keyword, so it still reads correctly row by row.
 - **No text boxes, graphics, icons, photos or visible table borders.** They either vanish or turn into garbage on extraction.
-- **No italics in Professional Experience, no em-dashes anywhere** (use a hyphen or restructure). Em-dashes are a common AI tell to UK recruiters.
+- **No italics in Professional Experience (including dates), no em-dashes anywhere** (use a hyphen or restructure). Em-dashes are a common AI tell to UK recruiters.
+- **Core Competencies:** each item distinct; no duplicates or near-duplicates.
 - **Reverse chronological, current role first.** Flag any reordering or omitted role to the user with the reason; never do it silently.
 - **Education:** degree, subject, institution, honours. No years needed.
 - **Headline** directly under the name: the advert's exact job title **only if the candidate has held that title or an equivalent one at the same level**, plus the two most relevant credentials, separated by spaced pipes, e.g. `Senior Project Manager | PMP | PRINCE2 Practitioner`. Otherwise use a skills-based headline built from the advert's keywords (Non-negotiable 2).
-- **Hyperlinks:** LinkedIn/portfolio URLs in the body, full URL as the display text (never a label like "LinkedIn"), built as a modern `w:hyperlink` element, not a `HYPERLINK` field code (some parsers print the field code as visible junk). Navy and underlined. Keep each URL unbroken on one line.
+- **Hyperlinks:** LinkedIn/portfolio URLs in the body, full `https://` URL as the display text (add `https://www.` if the candidate wrote a short form) (never a label like "LinkedIn"), built as a modern `w:hyperlink` element, not a `HYPERLINK` field code (some parsers print the field code as visible junk). Navy and underlined. Keep each URL unbroken on one line.
 - **Technical Skills:** 3-4 lines of `Category: tool, tool, tool` with bold category labels; advert tools first; only tools the candidate has confirmed.
 - **Certifications:** single-column plain list, full name with acronym in brackets and the awarding body, e.g. "Project Management Professional (PMP) - PMI". Order by relevance to the role unless the user has fixed an order.
 
@@ -99,7 +100,7 @@ Never pad to reach a target and never shrink type below 10.5pt to hit one. If co
 
 ## Professional Summary
 
-3-4 lines that open with a **power statement**: who the candidate is, what they do, and why they fit *this* role, in the first line. Lead with discipline, years of experience, the single most relevant specialism, and the headline credential, mirroring the advert's core language. A recruiter reading for five seconds should know this is the right person for this exact role.
+3-4 lines that open with a **power statement**: who the candidate is, what they do, and why they fit *this* role, in the first line. **Always state years of relevant experience** (count from their dates, for example "Data Analyst with 5 years' experience..."), and include the strongest real figure. Lead with discipline, years of experience, the single most relevant specialism, and the headline credential, mirroring the advert's core language. A recruiter reading for five seconds should know this is the right person for this exact role.
 
 ## Bullets: the XYZ formula
 
@@ -145,6 +146,16 @@ Testing on several assistants showed the same habit: a true fact gets a clause a
 | Social housing employer | "**utility-adjacent** housing", "Regulated Sectors (Housing/**Utilities**)" | "regulated housing sector" |
 
 **The test:** delete the clause. If the bullet still says everything the candidate actually told you, the clause was padding. A bullet without a "why" clause is fine; a short true bullet plus a question for the candidate beats a long padded one.
+
+## Strong and true: what you *may* do
+
+Removing padding must not leave a thin list of stubs. Testing showed one assistant overcorrected into half-page CVs of one-line bullets. Make bullets strong using only true material:
+
+- **Use the advert's vocabulary where it means the same thing.** "Data quality checks" can be "data validation"; "dashboards used by 12 managers" can be "KPI dashboards used by 12 operational managers" if they were repairs KPIs for operations managers.
+- **Combine related facts from the source into one fuller bullet**: "Automated the monthly KPI report in SQL and Python, cutting preparation time from 3 days to 4 hours, alongside the Power BI repairs dashboards it feeds" only if both facts are true and connected.
+- **Add scale, context and figures the candidate gave anywhere** (in their CV, profile or answers), and use their employer's real context (sector, type of organisation) when it's stated or obvious from the employer name.
+- **Lead with the result and the number**, put the most relevant fact first, and choose the strongest true verb ("Built", "Automated", "Cleaned").
+- **Fill the page target with real content**: more true bullets from the pool, a Projects section, fuller competencies. If true content still can't fill it, say so in the report, keep the CV shorter, and put the gap into Questions for you.
 
 ## Fact-check pass (mandatory, before scoring)
 
