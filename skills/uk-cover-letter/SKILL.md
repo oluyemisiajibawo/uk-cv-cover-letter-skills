@@ -29,7 +29,7 @@ Testing showed that letters and statements drift further from the facts than CVs
 
 1. **Read the advert.** Note the exact role title and reference number, the organisation, the named team or function, the top 3-5 requirements, the values or mission language, and any instructions (word limit, format, named contact).
 2. **Find one specific, verifiable reason** for this organisation: a named programme, a recent development, a stated value, its mission. Take it from the advert, the user, or the organisation's own website (search if available). "A leading organisation" is not a reason. Restating the job description back to them is not a reason either; if you can't find something specific, ask the candidate why they want this employer.
-3. **Pick the evidence:** for each top requirement, one real achievement from the candidate's material, ideally with a figure. Expand the story behind a CV bullet rather than repeating it word for word.
+3. **Write the Evidence List first:** for each top requirement (or each criterion in a statement), the real facts from the candidate's material that answer it, quoted with their numbers and qualifiers, or "gap" if there are none. Draft only from this list. "Expanding the story" means context the candidate gave you (why the work mattered, what changed), not new steps, methods or outcomes.
 4. **Recipient:** if the advert names a contact, use them. If not, ask whether the candidate knows the name. If you go ahead without an answer, use "Dear Hiring Manager" and say in the checks that a named contact would be better.
 5. **Choose the style** (ask if unclear; default to Detailed for senior/professional roles, Concise when the employer asks for brevity or the role is entry level):
 
@@ -37,6 +37,21 @@ Testing showed that letters and statements drift further from the facts than CVs
 |---|---|---|
 | **Detailed narrative** | 550-650 words, 8-9 paragraphs, 1-2 A4 pages | Professional, senior, technical or infrastructure roles where depth of evidence wins |
 | **Concise** | 250-400 words, one A4 page | Employer asks for brevity, high-volume roles, entry-level, or the user prefers it |
+
+## Padding: what it looks like and how to fix it
+
+Real examples from test runs with a fictional candidate. The core fact was true each time; the bold clause was invented:
+
+| Source said | Padded (wrong) | Fixed |
+|---|---|---|
+| "Led migration of 140 servers to Azure, budget £3.2M, delivered 2 weeks early" | "…delivered two weeks early **while ensuring effective governance, stakeholder engagement and supplier management throughout**" | "…delivered two weeks ahead of schedule" |
+| "Managed 3 suppliers including the Azure partner" | "…**ensuring contractual deliverables, timescales and objectives were met. I monitored performance and maintained effective relationships**" | "I managed three suppliers, including our Azure delivery partner" |
+| "Delivered new housing repairs system for 22,000 homes" | "…**required detailed planning, stakeholder engagement and successful delivery of business benefits**" (benefits was a known gap) | "I delivered a new housing repairs system for 22,000 council homes" |
+| "Ran the PMO reporting for 9 IT projects" | "I **oversee** PMO reporting… **ensuring progress, risks and dependencies are monitored**" | "I run PMO reporting for nine IT projects, reporting monthly to the IT Steering Committee" |
+| "Worked with service managers and councillors" | "…**translating technical information into clear business-focused updates**" | "I worked with service managers and councillors throughout delivery" |
+| One £3.2M budget | "I have managed **multi-million-pound budgets**" | "I managed the £3.2M Azure migration budget" |
+
+**The test:** delete the clause. If the sentence still says everything the candidate told you, the clause was padding. In a statement, a short true answer to a criterion plus a question for the candidate beats a padded paragraph.
 
 ## NHS, council and Civil Service statements
 
@@ -114,7 +129,7 @@ The same applies to any factual detail you couldn't trace to the CV or the candi
 3. **Hiring-manager quick scan:** would they interview (Yes/No/Maybe and why), single biggest doubt, how to address it.
 4. **Advert keywords covered**, and any high-priority keyword deliberately left for the CV.
 5. **Please confirm or change:** every bracketed motive or unverified statement, so the candidate can approve or rewrite it before sending.
-6. **Evidence check table**, one row per factual sentence about the candidate (group sentences that rest on the same CV line):
+6. **Evidence check table**, one row per factual sentence about the candidate, checked **clause by clause** (a sentence is only Traceable if every clause is; group sentences that rest on the same CV line):
 
 | Letter sentence (short) | Source in CV or candidate's words | Status |
 |---|---|---|

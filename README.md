@@ -28,7 +28,9 @@ Built on the open [Agent Skills](https://agentskills.io) format.
 |---|---|---|
 | **Claude** (claude.ai, desktop) | [`claude/`](claude/) | Customize > Skills > + > Create skill > Upload a skill. Upload each `.skill` file (rename to `.zip` if needed). Turn on Settings > Capabilities > Code execution and file creation. |
 | **Microsoft 365 Copilot** (Agent Builder) | [`skills/`](skills/) | New agent > Skills > Add > upload a zip of each skill folder (`uk-cv-builder`, `uk-cover-letter`). |
-| **ChatGPT, Gemini, other Copilot** | [`chatgpt-gemini-copilot/`](chatgpt-gemini-copilot/) | Make a Custom GPT / Gem / agent. Paste `INSTRUCTIONS.md` into Instructions and upload the matching `-full-guide.md` as Knowledge. One per skill. |
+| **Gemini** (Skills) | [`gemini/`](gemini/) | Skills > Create > Upload each zip (Gemini rejects skills with scripts, so use these). Call it with `/uk-cv-builder`. |
+| **ChatGPT** (Business/Enterprise/Edu Skills) | [`skills/`](skills/) | Skills > Create > Upload from your computer: a zip of each skill folder. |
+| **ChatGPT Plus/free, Gemini Gems, other Copilot** | [`chatgpt-gemini-copilot/`](chatgpt-gemini-copilot/) | Make a Custom GPT / Gem / agent. Paste `INSTRUCTIONS.md` into Instructions and upload the matching `-full-guide.md` as Knowledge. One per skill. |
 | **Coding agents** (Codex, Gemini CLI, Copilot, Cursor, Claude Code) | [`skills/`](skills/) | `npx skills add oluyemisiajibawo/uk-cv-cover-letter-skills`, or copy each folder into your tool's skills directory. |
 
 Or download everything: **Code > Download ZIP**.
@@ -41,13 +43,14 @@ The CV skill asks for your **Candidate Profile** once: contact details, roles an
 
 ```
 claude/                    .skill files for the Claude app
+gemini/                    zips for Gemini Skills (no scripts)
 chatgpt-gemini-copilot/    INSTRUCTIONS.md + full guide per skill
 skills/                    Agent Skills folders (SKILL.md, references, scripts)
 ```
 
 ## Notes
 
-- Tested with fictional candidates on Microsoft 365 Copilot. Assistants tend to add plausible detail as they write, so always read the fact-check table and answer the Questions for you before sending anything.
+- Tested with fictional candidates on Microsoft 365 Copilot and Gemini. Assistants tend to add plausible detail as they write, so always read the fact-check table and answer the Questions for you before sending anything.
 
 - No personal data is included; everything personal comes from your own profile.
 - Apps that cannot create files output clean text to paste into Word or Google Docs.

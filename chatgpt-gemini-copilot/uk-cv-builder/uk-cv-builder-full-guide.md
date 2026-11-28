@@ -13,7 +13,7 @@ Testing across assistants showed the same failure every time: nobody invents whe
 
 1. **Every sentence must trace to the candidate's material.** No generic filler bullets to fill space (for example "Oversaw budgeting, risk management, stakeholder engagement and governance activities" or "Coordinated stakeholders to ensure successful implementation" when the source says nothing of the kind). A shorter true CV beats a longer padded one.
 2. **Never put a title the candidate hasn't held in the headline.** Project Manager is not Programme Manager; a retail supervisor is not a Junior SOC Analyst. If the advert's title isn't supported, use a skills-based headline (for example "IT Project Delivery | Azure Migration | PRINCE2 Practitioner" or "Cyber Security | CompTIA Security+ | SIEM Home Lab") and say why in the report.
-3. **Anything the report calls a gap must not appear as a strength.** If there's no evidence for benefits realisation, it can't be a Core Competency. Same for skills, summary claims and Technical Skills.
+3. **Anything the report calls a gap must not appear as a strength.** If there's no evidence for benefits realisation, it can't be a Core Competency. Same for skills, summary claims and Technical Skills. **A certificate is knowledge, not experience:** PL-300 doesn't evidence data modelling work, and AgilePM Foundation doesn't evidence Agile delivery, unless the candidate describes doing it.
 4. **Keep the candidate's qualifiers.** "Azure Data Factory (basic)", "Splunk (training)", "AgilePM Foundation" stay exactly that. Don't upgrade "reported a phishing email" to "investigated phishing", "supported" to "led", or a "£3.2M budget" to a "£3.2M programme".
 5. **Check what the user says about the advert against the advert.** If they say "the job wants Tableau" and it doesn't, say so.
 6. **The fact-check table is mandatory** (see "Fact-check pass"). Fill it in, don't summarise it as "nothing added".
@@ -41,10 +41,11 @@ If the user has only an old CV, treat that CV as the profile, extract it into th
 3. **Choose the address/town** closest to the job location if the profile lists more than one; say which you used.
 4. **Select bullets from the whole pool**, not just the last CV (see "Bullet sourcing").
 5. **Set the page target** from the candidate's career length (see "Page length").
-6. **Draft** in the section order below, applying layout, language and ATS rules.
-7. **Fact-check every line against the source** (see "Fact-check pass"). Do this before scoring; it is the step that stops invention.
-8. **Run the checks** (scores, JD match, 6-second audit) and fix what you can.
-9. **Deliver** the .docx (and extras for the output mode), then the report, ending with **Questions for you**.
+6. **Write the Evidence List first, then draft only from it** (see "Evidence first"). Drafting straight from the advert is what pulls its wording into the candidate's history.
+7. **Draft** in the section order below, applying layout, language and ATS rules.
+8. **Fact-check every clause against the source** (see "Fact-check pass"). Do this before scoring; it is the step that stops invention.
+9. **Run the checks** (scores, JD match, 6-second audit) and fix what you can.
+10. **Deliver** the .docx (and extras for the output mode), then the report, ending with **Questions for you**.
 
 ## Output modes
 
@@ -117,13 +118,39 @@ Use pounds sterling for UK CVs.
 
 **Language rules:** UK English (organisation, optimise, programme, licence). Active voice. Every bullet starts with a strong, specific verb. Rewrite rather than swap synonyms.
 
-**Banned phrases** (scan for every one before delivery): results-driven, strategic thinker, team player, responsible for, proven track record, hard-working, detail-oriented, passionate about, delve, leverage/leveraged, intricate, ultimately, foster/fostering, robust, dynamic, seamless/seamlessly, synergy, cutting-edge, "in today's world", "it is important to note", spearheaded, facilitated, orchestrated, helped, worked on, worked closely, assisted, was involved in, fast-paced, successfully (as filler), em-dashes (—). Use instead: delivered, directed, built, launched, reduced, increased, secured, negotiated, introduced, restructured, automated, audited, migrated, cut, won.
+**Banned phrases** (scan for every one before delivery; also scan for US spellings such as -ize/-yze/-or/"modeling", en or em dashes in dates (use a plain hyphen), abbreviated months, and degree years): results-driven, strategic thinker, team player, responsible for, proven track record, hard-working, detail-oriented, passionate about, delve, leverage/leveraged, intricate, ultimately, foster/fostering, robust, dynamic, seamless/seamlessly, synergy, cutting-edge, "in today's world", "it is important to note", spearheaded, facilitated, orchestrated, helped, worked on, worked closely, assisted, was involved in, fast-paced, successfully (as filler), em-dashes (—). Use instead: delivered, directed, built, launched, reduced, increased, secured, negotiated, introduced, restructured, automated, audited, migrated, cut, won.
+
+## Evidence first (before drafting)
+
+Before writing any CV text, build an **Evidence List** from the candidate's material only, without looking at the advert's wording:
+
+- For each role: every fact, quoted or closely paraphrased, with its numbers and qualifiers exactly as given ("cleaned tenant data for 18,000 homes ahead of a CRM migration"; "Azure Data Factory (basic)"; "helped build a stock forecasting model").
+- Certificates, degrees and tools, exactly as listed.
+- **Gaps:** advert requirements with no matching fact. These may appear only in the report and Questions for you.
+
+Then draft. Each bullet is one or more facts from the list, rewritten with a strong verb and the advert's vocabulary where it **means the same thing** (for example "data quality checks" can become "data validation" if that's what the checks were). The advert decides which facts to select and their order; it never supplies new facts. Include the Evidence List in the report when space allows, or at least the Gaps line.
+
+## Padding: what it looks like and how to fix it
+
+Testing on several assistants showed the same habit: a true fact gets a clause added that sounds right but was never said. These are real examples from test runs with a fictional candidate:
+
+| Source said | Padded (wrong) | Fixed |
+|---|---|---|
+| "Responsible for data quality checks on the housing management system" | "Conducted structured data quality checks across the core housing management system **to identify root causes and enforce compliance standards**" | "Carried out data quality checks on the housing management system" |
+| "Built Power BI dashboards for repairs performance used by 12 managers" | "…adopted by 12 managers **to track daily field activities and service bottlenecks**" | "Built Power BI repairs performance dashboards used by 12 managers" |
+| "Automated the monthly KPI report in SQL and Python, 3 days to 4 hours" | "…**while eliminating manual data extraction steps**" | "Automated the monthly KPI report in SQL and Python, cutting preparation time from 3 days to 4 hours" |
+| "Helped build a stock forecasting model" | "Assisted in building a stock forecasting model **to improve inventory tracking and accuracy across store networks**" | "Contributed to building a stock forecasting model" (then ask what the candidate's part was) |
+| "Worked with housing officers on void property reporting" | "Partnered with housing officers **to streamline** void property reporting, **translating findings into actionable recommendations for field teams**" | "Produced void property reporting with housing officers" |
+| "Led migration of 140 servers to Azure, budget £3.2M" | "…within a £3.2M **programme**" / "managed **multi-million-pound budgets**" | "…managing a £3.2M budget" |
+| Social housing employer | "**utility-adjacent** housing", "Regulated Sectors (Housing/**Utilities**)" | "regulated housing sector" |
+
+**The test:** delete the clause. If the bullet still says everything the candidate actually told you, the clause was padding. A bullet without a "why" clause is fine; a short true bullet plus a question for the candidate beats a long padded one.
 
 ## Fact-check pass (mandatory, before scoring)
 
 Turning a weak line ("Worked with housing officers on void reporting") into a strong one creates a pull to add detail that sounds plausible but was never said: an extra tool, a method ("agreeing fixes with system owners"), a collaborator, a scale. Testing showed this happens even when the writer knows the rule, so check deliberately rather than trusting the draft.
 
-Go through the draft line by line, including the summary, competencies and Technical Skills, and for every claim ask: **where in the candidate's material, or in what they told me, does this come from?**
+Go through the draft **clause by clause**, including the summary, competencies and Technical Skills. Split each bullet into its core fact and every added part (purpose, method, scope, frequency, outcome, who benefited), and for each part ask: **where in the candidate's material, or in what they told me, does this come from?** A bullet is only "Traceable" if every part is; quoting the original line next to a padded bullet doesn't make the added clauses traceable.
 
 - **Traceable** (said, or a plain rewording of what was said): keep.
 - **Not traceable** (a tool, number, method, outcome, collaborator, scope or responsibility that isn't in the source): remove it, or reduce the line to what the source supports, and turn the gap into a question for the candidate.
@@ -131,7 +158,7 @@ Go through the draft line by line, including the summary, competencies and Techn
 
 Tools and skills are the most common slip: list only tools the candidate named. Don't add a tool because the advert wants it.
 
-**Show it as a table in the report**, with one row per experience bullet, **one row per Core Competency**, **one row per claim in the summary** (each skill, sector, scale or credential it mentions) and one row per Technical Skills line:
+**Show it as a table in the report** (add a column for any added clause and its source, or mark the clause removed), with one row per experience bullet, **one row per Core Competency**, **one row per claim in the summary** (each skill, sector, scale or credential it mentions) and one row per Technical Skills line:
 
 | CV line (short) | Source (quote or paraphrase from the candidate's material) | Status |
 |---|---|---|
@@ -168,6 +195,7 @@ Build the candidate pool from **all** stored material for each role: master CV, 
 **Use this report template** after the CV, in this order, so nothing is skipped (Standard mode; Full report adds the extra sections):
 
 ```
+GAPS (from the Evidence List): [advert requirements with no evidence]
 PAGE TARGET: [one/two] pages, because [career length reason]
 ADVERT ALSO ASKS FOR: [supporting statement / cover letter / nothing]
 
@@ -211,6 +239,8 @@ QUESTIONS FOR YOU: 1. ... 2. ...
 18. JD match 90%+
 19. Top third of page 1 answers "why this person for this role"
 20. Would beat the other 15 CVs on the desk
+
+**Score honestly.** Score the final CV, after the fact-check and banned-phrase scan. A self-score that says "no banned phrases" or "100% traceable" while the CV contains one is the most common report error seen in testing, so re-read the CV before answering checks 9, 11 and 16. Apply the 85% JD cap whenever the Gaps line contains a must-have.
 
 Calculate (don't estimate) using `references/scoring-and-audits.md`:
 
