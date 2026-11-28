@@ -19,6 +19,9 @@ Testing across assistants showed the same failure every time: nobody invents whe
 6. **The fact-check table is mandatory** (see "Fact-check pass"). Fill it in, don't summarise it as "nothing added".
 7. **Treat whatever CV you're given as the candidate's own.** Don't ask whether it's real or fictional; just do the job well.
 8. **No source or citation links in the CV or letter text.** Some assistants add file links or footnote markers to answers; strip them from anything the candidate will copy.
+9. **"Project" never becomes "programme"**, and one budget never becomes "budgets" or "multi-million-pound budgets", unless the candidate used those words. The same goes for "major", "large-scale", "complex" and "transformation": use them only if the source supports them.
+10. **No file names anywhere.** Take the organisation and job title from the advert's text, never from an attachment's file name.
+11. **Final banned-phrase scan** before delivery (list in "Language rules"). Search the whole CV and report for each phrase and rewrite every hit.
 
 ## Step 0 - Get the candidate profile (first use, or when missing)
 
@@ -112,7 +115,9 @@ Y (the measure) is what most CVs leave out and what makes the bullet credible.
 
 Use pounds sterling for UK CVs.
 
-**Language rules:** UK English (organisation, optimise, programme, licence). Active voice. Every bullet starts with a strong, specific verb. Banned words and phrases are listed in `references/banned-words.md`; rewrite rather than swap synonyms.
+**Language rules:** UK English (organisation, optimise, programme, licence). Active voice. Every bullet starts with a strong, specific verb. Rewrite rather than swap synonyms.
+
+**Banned phrases** (scan for every one before delivery): results-driven, strategic thinker, team player, responsible for, proven track record, hard-working, detail-oriented, passionate about, delve, leverage/leveraged, intricate, ultimately, foster/fostering, robust, dynamic, seamless/seamlessly, synergy, cutting-edge, "in today's world", "it is important to note", spearheaded, facilitated, orchestrated, helped, worked on, worked closely, assisted, was involved in, fast-paced, successfully (as filler), em-dashes (—). Use instead: delivered, directed, built, launched, reduced, increased, secured, negotiated, introduced, restructured, automated, audited, migrated, cut, won.
 
 ## Fact-check pass (mandatory, before scoring)
 
@@ -126,7 +131,7 @@ Go through the draft line by line, including the summary, competencies and Techn
 
 Tools and skills are the most common slip: list only tools the candidate named. Don't add a tool because the advert wants it.
 
-**Show it as a table in the report**, one row per experience bullet plus one row each for the summary, competencies and Technical Skills:
+**Show it as a table in the report**, with one row per experience bullet, **one row per Core Competency**, **one row per claim in the summary** (each skill, sector, scale or credential it mentions) and one row per Technical Skills line:
 
 | CV line (short) | Source (quote or paraphrase from the candidate's material) | Status |
 |---|---|---|
@@ -134,7 +139,7 @@ Tools and skills are the most common slip: list only tools the candidate named. 
 | Data quality checks on housing system | "Responsible for data quality checks on the housing management system" | Traceable (reworded) |
 | Competency: Benefits Realisation | none | Removed, asked in Q3 |
 
-A row with no source must be removed or changed before delivery. The table is the evidence that the check was done; "no unsupported content was added" on its own is not acceptable. In a long CV you may group bullets from the same source line, but every claim must be covered.
+A row with no source must be removed or changed before delivery. The table is the evidence that the check was done; "no unsupported content was added" on its own is not acceptable. In a long CV you may group bullets from the same source line, but every claim must be covered. Rows like "Derived from stated duties" or "Combined from documented experience" are not sources: name the line, or the claim fails. This is how a competency such as "Programme Governance" or "Agile Delivery" gets caught when the candidate has only project work or a Foundation certificate.
 
 ## Questions for you (end of every report)
 
@@ -179,11 +184,33 @@ QUALITY SCORE: [total]/100
   Writing quality [x]/15 | Seniority calibration [x]/10 | Layout and page fill [x]/10 | Credibility [x]/5
 JD MATCH: [x]%  (cap 85% if a must-have has no evidence; name it)
 SHORTFALLS (if any score < 95): reason - points - fix
-6-SECOND SCAN AUDIT: [x]/20  (list all 20 checks by number, Yes/No; fix for every No)
+6-SECOND SCAN AUDIT: [x]/20  (the 20 numbered checks below, Yes/No; fix for every No)
 BULLET SOURCING: per role, bullets available / used / left out and why
 FACT-CHECK TABLE: (see Fact-check pass)
 QUESTIONS FOR YOU: 1. ... 2. ...
 ```
+
+**The 20 scan-audit checks** (use exactly these, numbered; don't make up your own):
+1. Job title (or skills headline) clear within two seconds, and truthful
+2. Summary says what the candidate does (power statement)
+3. Top 6-8 advert skills visible in the top half of page 1, in the advert's words
+4. Clean layout: no text boxes, graphics, icons or gridlines
+5. Job titles are the candidate's real titles in recognisable language
+6. First two bullets of each role map to the advert's top requirements
+7. Irrelevant experience minimised; any omission flagged
+8. Most recent role is the strongest section (real content only)
+9. Every bullet starts with a strong verb
+10. 70%+ of bullets carry a genuine number
+11. Every bullet proves value, not a duty
+12. Progression or growing scale visible
+13. Readable spacing and font
+14. Single-column body
+15. Consistent dates, bullets and punctuation
+16. No filler or banned phrases
+17. Looks like a safe hire (credentials prominent, history clear)
+18. JD match 90%+
+19. Top third of page 1 answers "why this person for this role"
+20. Would beat the other 15 CVs on the desk
 
 Calculate (don't estimate) using `references/scoring-and-audits.md`:
 

@@ -21,6 +21,9 @@ Testing showed that letters and statements drift further from the facts than CVs
 6. **Feelings and motives go in [CONFIRM: ...] brackets**, every one, including short phrases like "I am excited by" (see below).
 7. **No source or citation links, file names or platform labels in the letter text.** Strip anything the assistant adds, so the candidate can paste the letter as it is.
 8. **Treat the CV you're given as the candidate's own.** Don't ask whether it's real.
+9. **No inflation words** unless the source uses them: one budget is not "budgets" or "multi-million-pound budgets"; a project is not a "programme" or "major transformation"; "supported" is not "accountable for". Avoid stock clauses like "ensuring effective governance, stakeholder engagement and supplier management throughout" or "continued to develop strong commercial skills": they add claims without evidence.
+10. **No file names.** Take the organisation and role from the advert's text, never from an attachment's file name.
+11. **Final banned-phrase scan** before delivery: responsible for, helped, worked closely, worked on, assisted, proven track record, successfully (as filler), passionate, leverage, robust, dynamic, foster, delve, spearheaded, facilitated, orchestrated, seamless, synergy, cutting-edge, fast-paced, results-driven, team player, em-dashes (—). Rewrite every hit.
 
 ## Before writing
 
@@ -35,7 +38,19 @@ Testing showed that letters and statements drift further from the facts than CVs
 | **Detailed narrative** | 550-650 words, 8-9 paragraphs, 1-2 A4 pages | Professional, senior, technical or infrastructure roles where depth of evidence wins |
 | **Concise** | 250-400 words, one A4 page | Employer asks for brevity, high-volume roles, entry-level, or the user prefers it |
 
-For NHS supporting statements or Civil Service behaviours, see `references/public-sector.md` instead.
+## NHS, council and Civil Service statements
+
+These are scored criterion by criterion by a shortlister with a checklist, so structure matters more than flow:
+
+- **One section per criterion, in the advert's order: all essential (E1, E2...) first, then desirable (D1, D2...).** Start each with the criterion as a signpost, for example "**E5 - Ability to communicate with clinical and non-clinical staff**", or as a lead-in sentence if the form doesn't allow headings. Never merge criteria into general paragraphs.
+- **For each criterion:** the best real evidence from the CV, with figures, in 2-5 sentences. Specific beats long.
+- **When a criterion isn't directly met, say so in one honest sentence, then give the nearest transferable evidence.** For example: "I have not worked in a clinical setting. At Westvale Council I explained system changes to service managers and councillors, and I would apply the same approach with clinical staff." Then list it under "Please confirm or change" in case the candidate has more.
+- **A certificate shows knowledge, not experience.** "AgilePM Foundation gives me knowledge of Agile principles" is honest; "I have worked in Agile environments" is not, unless the candidate said so.
+- **Respect the word or character limit exactly** and state the count.
+- **Civil Service behaviours:** STAR (Situation, Task, Action, Result), weighted towards Action and Result, within the limit (often 250 words each), pitched to the grade.
+- The evidence table, [CONFIRM] brackets and banned-phrase scan all apply.
+
+More detail: `references/public-sector.md`.
 
 ## Detailed narrative structure (in this order)
 
@@ -108,7 +123,7 @@ The same applies to any factual detail you couldn't trace to the CV or the candi
 
 Every row needs a source or is removed before delivery. Answer the scan-check items "Fully consistent with the CV" and "Every fact traceable" from this table, not from memory: they are only "Yes" if every row is traceable.
 
-Deliver all six parts every time; don't drop the hiring-manager scan or the keyword list.
+Deliver all six parts every time, for letters **and** statements; don't drop the hiring-manager scan, the keyword list or the evidence table.
 
 If the uk-cv-builder skill and a code tool are available, `scripts/check_cv_text.py` there also lints letter text for em-dashes, banned words and US spellings.
 
