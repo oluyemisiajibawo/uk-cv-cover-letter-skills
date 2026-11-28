@@ -7,15 +7,17 @@ Built on the open [Agent Skills](https://agentskills.io) format.
 ## What they do
 
 **uk-cv-builder**
-- Tailors a two-page UK CV to one job advert, using only facts you supply (it never invents experience or figures)
+- Tailors a UK CV to one job advert: one page for early career, two for experienced candidates
+- Uses only facts you supply, and shows a fact-check table tracing every line back to your original CV
 - Google XYZ bullets ("accomplished X, as measured by Y, by doing Z") and a power-statement summary
 - Calculated ATS score, quality score and job-description match, with itemised fixes
-- 20-point recruiter 6-second scan audit and optional peer benchmark
+- 20-point recruiter 6-second scan audit, optional peer benchmark, and a short list of questions that would strengthen your CV
 - Role presets: IT/digital PM, PMO and project controls, cyber/GRC, telecoms/energy/infrastructure, data/BI
 - Workday plain-text version, NHS and Civil Service guidance, UK conventions (no photo, DOB, etc.)
 
 **uk-cover-letter**
-- One letter per role, evidenced with your real achievements and matched to the CV
+- One letter per role, evidenced with your real achievements and matched to the CV, with an evidence table
+- Statements about your motives are marked [CONFIRM] so you approve them before sending
 - Detailed (550-650 words) or concise (one page) style
 - UK salutation and sign-off rules, scan check and hiring-manager review
 - NHS supporting statements and Civil Service STAR behaviours
@@ -25,7 +27,8 @@ Built on the open [Agent Skills](https://agentskills.io) format.
 | You use | Folder | Setup |
 |---|---|---|
 | **Claude** (claude.ai, desktop) | [`claude/`](claude/) | Customize > Skills > + > Create skill > Upload a skill. Upload each `.skill` file (rename to `.zip` if needed). Turn on Settings > Capabilities > Code execution and file creation. |
-| **ChatGPT, Gemini, Copilot** | [`chatgpt-gemini-copilot/`](chatgpt-gemini-copilot/) | Make a Custom GPT / Gem / agent. Paste `INSTRUCTIONS.md` into Instructions and upload the matching `-full-guide.md` as Knowledge. One per skill. |
+| **Microsoft 365 Copilot** (Agent Builder) | [`skills/`](skills/) | New agent > Skills > Add > upload a zip of each skill folder (`uk-cv-builder`, `uk-cover-letter`). |
+| **ChatGPT, Gemini, other Copilot** | [`chatgpt-gemini-copilot/`](chatgpt-gemini-copilot/) | Make a Custom GPT / Gem / agent. Paste `INSTRUCTIONS.md` into Instructions and upload the matching `-full-guide.md` as Knowledge. One per skill. |
 | **Coding agents** (Codex, Gemini CLI, Copilot, Cursor, Claude Code) | [`skills/`](skills/) | `npx skills add oluyemisiajibawo/uk-cv-cover-letter-skills`, or copy each folder into your tool's skills directory. |
 
 Or download everything: **Code > Download ZIP**.
@@ -43,6 +46,8 @@ skills/                    Agent Skills folders (SKILL.md, references, scripts)
 ```
 
 ## Notes
+
+- Tested with fictional candidates on Microsoft 365 Copilot. Assistants tend to add plausible detail as they write, so always read the fact-check table and answer the Questions for you before sending anything.
 
 - No personal data is included; everything personal comes from your own profile.
 - Apps that cannot create files output clean text to paste into Word or Google Docs.

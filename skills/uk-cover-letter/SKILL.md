@@ -9,12 +9,25 @@ Writes one letter for one role. A strong UK cover letter proves fit against the 
 
 **Never invent.** Every figure, tool, title and claim comes from the candidate's CV, profile or something they confirm in conversation. If the CV-builder skill's Candidate Profile exists, use it as the source of truth. If you have no source material, ask for the CV first.
 
+## Non-negotiables (read these first)
+
+Testing showed that letters and statements drift further from the facts than CVs do, because prose invites elaboration: "managed the full lifecycle from business case to closure", "worked in Agile environments", "these projects required data modelling". Then the self-check says "fully consistent with CV: Yes". These rules stop that.
+
+1. **Every sentence about what the candidate did must trace to their CV or their own words.** Expanding the story behind a bullet means explaining context and impact the candidate gave you, not adding steps, methods or responsibilities they didn't mention.
+2. **Never claim something the CV or its report treated as a gap.** If data modelling had no evidence on the CV, the letter can't say "these projects required data modelling".
+3. **Keep qualifiers exactly:** "Azure Data Factory (basic)", "Splunk (training)", "AgilePM Foundation certificate" (not "Agile experience").
+4. **Use the CV's improved wording, not the old weak original.** Banned words apply to letters too: no "responsible for", "helped", "worked closely", "proven track record", "passionate".
+5. **Thin evidence is stated, not padded.** For a criterion the candidate barely meets, give the nearest honest evidence and say it plainly ("I haven't worked in a clinical setting, but..."), then ask the candidate in "Please confirm or change" whether they have more.
+6. **Feelings and motives go in [CONFIRM: ...] brackets**, every one, including short phrases like "I am excited by" (see below).
+7. **No source or citation links, file names or platform labels in the letter text.** Strip anything the assistant adds, so the candidate can paste the letter as it is.
+8. **Treat the CV you're given as the candidate's own.** Don't ask whether it's real.
+
 ## Before writing
 
 1. **Read the advert.** Note the exact role title and reference number, the organisation, the named team or function, the top 3-5 requirements, the values or mission language, and any instructions (word limit, format, named contact).
-2. **Find one specific, verifiable reason** for this organisation: a named programme, a recent development, a stated value, its mission. Take it from the advert, the user, or the organisation's own website (search if available). "A leading organisation" is not a reason.
+2. **Find one specific, verifiable reason** for this organisation: a named programme, a recent development, a stated value, its mission. Take it from the advert, the user, or the organisation's own website (search if available). "A leading organisation" is not a reason. Restating the job description back to them is not a reason either; if you can't find something specific, ask the candidate why they want this employer.
 3. **Pick the evidence:** for each top requirement, one real achievement from the candidate's material, ideally with a figure. Expand the story behind a CV bullet rather than repeating it word for word.
-4. **Recipient:** if the advert names a contact, use them. If not, ask whether the candidate knows the name before defaulting to "Dear Hiring Manager".
+4. **Recipient:** if the advert names a contact, use them. If not, ask whether the candidate knows the name. If you go ahead without an answer, use "Dear Hiring Manager" and say in the checks that a named contact would be better.
 5. **Choose the style** (ask if unclear; default to Detailed for senior/professional roles, Concise when the employer asks for brevity or the role is entry level):
 
 | Style | Length | Use when |
@@ -61,6 +74,14 @@ Paragraphs 3 onwards each carry at least one verified figure (£, %, count or sc
 - Right to work, visa or sponsorship wording only if the candidate explicitly supplies it. Career gaps, sector changes or relocation only if asked, briefly and positively.
 - Never contradict the CV on titles, dates, figures or credentials. If a figure in an old letter differs from the CV, the confirmed CV figure wins; flag the difference.
 
+## Claims about the candidate's motives (mark for confirmation)
+
+A good letter needs some first-person statements that no CV contains: what attracts the candidate, what they enjoy, why this sector matters to them, what they plan to do in the first months. You may draft these, because the letter would be flat without them, but they are your guesses about a real person, and a hiring manager may ask about them at interview.
+
+So in the version you show the candidate, put each such sentence in square brackets with a marker, for example: "[CONFIRM: That is the part of analysis I enjoy most: making data useful to the people who act on it.]" Then list them under **Please confirm or change** in the checks. Remove the brackets only once the candidate agrees or rewrites them. If you are building a file and the candidate isn't there to confirm, keep these sentences few and modest, and still list them.
+
+The same applies to any factual detail you couldn't trace to the CV or the candidate's own words: remove it, or bracket it and ask.
+
 ## Checks to deliver with every letter
 
 1. **Word count** of the body.
@@ -73,8 +94,20 @@ Paragraphs 3 onwards each carry at least one verified figure (£, %, count or sc
    - Salutation and sign-off correctly paired?
    - Clear call to action?
    - Follows the chosen style's paragraph order?
+   - Every figure and fact traceable to the CV or the candidate's own words, and every motive statement marked for confirmation?
    - Would a hiring manager want to open the CV after reading it?
 3. **Hiring-manager quick scan:** would they interview (Yes/No/Maybe and why), single biggest doubt, how to address it.
 4. **Advert keywords covered**, and any high-priority keyword deliberately left for the CV.
+5. **Please confirm or change:** every bracketed motive or unverified statement, so the candidate can approve or rewrite it before sending.
+6. **Evidence check table**, one row per factual sentence about the candidate (group sentences that rest on the same CV line):
+
+| Letter sentence (short) | Source in CV or candidate's words | Status |
+|---|---|---|
+| Automated KPI report, 3 days to 4 hours | CV bullet 2, current role | Traceable |
+| "projects required data modelling" | none (CV gap) | Removed |
+
+Every row needs a source or is removed before delivery. Answer the scan-check items "Fully consistent with the CV" and "Every fact traceable" from this table, not from memory: they are only "Yes" if every row is traceable.
+
+Deliver all six parts every time; don't drop the hiring-manager scan or the keyword list.
 
 If the uk-cv-builder skill and a code tool are available, `scripts/check_cv_text.py` there also lints letter text for em-dashes, banned words and US spellings.

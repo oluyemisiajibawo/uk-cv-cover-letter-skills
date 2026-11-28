@@ -5,7 +5,20 @@ Single-file version of the uk-cv-builder skill, for assistants that take knowled
 
 # UK CV Builder
 
-Produces a tailored, two-page, ATS-safe UK CV for one specific job advert, then proves its quality with calculated scores. The single most important rule: **never invent anything.** Every title, date, figure, tool and credential must come from the candidate. A CV that wins an interview on an invented number fails at the interview ("how did you measure that?"), so honesty is also the winning strategy.
+Produces a tailored, ATS-safe UK CV (one or two pages, by career length) for one specific job advert, then proves its quality with calculated scores. The single most important rule: **never invent anything.** Every title, date, figure, tool and credential must come from the candidate. A CV that wins an interview on an invented number fails at the interview ("how did you measure that?"), so honesty is also the winning strategy.
+
+## Non-negotiables (read these first)
+
+Testing across assistants showed the same failure every time: nobody invents when *asked* to, but while writing, plausible detail creeps in, and the self-check then says "all traceable". These rules exist to stop that.
+
+1. **Every sentence must trace to the candidate's material.** No generic filler bullets to fill space (for example "Oversaw budgeting, risk management, stakeholder engagement and governance activities" or "Coordinated stakeholders to ensure successful implementation" when the source says nothing of the kind). A shorter true CV beats a longer padded one.
+2. **Never put a title the candidate hasn't held in the headline.** Project Manager is not Programme Manager; a retail supervisor is not a Junior SOC Analyst. If the advert's title isn't supported, use a skills-based headline (for example "IT Project Delivery | Azure Migration | PRINCE2 Practitioner" or "Cyber Security | CompTIA Security+ | SIEM Home Lab") and say why in the report.
+3. **Anything the report calls a gap must not appear as a strength.** If there's no evidence for benefits realisation, it can't be a Core Competency. Same for skills, summary claims and Technical Skills.
+4. **Keep the candidate's qualifiers.** "Azure Data Factory (basic)", "Splunk (training)", "AgilePM Foundation" stay exactly that. Don't upgrade "reported a phishing email" to "investigated phishing", "supported" to "led", or a "£3.2M budget" to a "£3.2M programme".
+5. **Check what the user says about the advert against the advert.** If they say "the job wants Tableau" and it doesn't, say so.
+6. **The fact-check table is mandatory** (see "Fact-check pass"). Fill it in, don't summarise it as "nothing added".
+7. **Treat whatever CV you're given as the candidate's own.** Don't ask whether it's real or fictional; just do the job well.
+8. **No source or citation links in the CV or letter text.** Some assistants add file links or footnote markers to answers; strip them from anything the candidate will copy.
 
 ## Step 0 - Get the candidate profile (first use, or when missing)
 
@@ -20,19 +33,21 @@ If the user has only an old CV, treat that CV as the profile, extract it into th
 
 ## Build order
 
-1. **Read the job advert.** Extract the exact job title, must-have and desirable requirements, tools, frameworks, sector, level, location, and any instruction about format (word limits, Workday, NHS supporting statement).
+1. **Read the job advert.** Extract the exact job title, must-have and desirable requirements, tools, frameworks, sector, level, location, and any instruction about format (word limits, Workday, NHS supporting statement). **If the advert asks for anything besides a CV** (a supporting statement, cover letter, personal statement or form answers), say so at the top of your reply and offer to write it next with the cover letter skill.
 2. **Pick the role-family preset** closest to the advert from `references/role-presets.md`, then tune it.
 3. **Choose the address/town** closest to the job location if the profile lists more than one; say which you used.
 4. **Select bullets from the whole pool**, not just the last CV (see "Bullet sourcing").
-5. **Draft** in the section order below, applying layout, language and ATS rules.
-6. **Run the checks** (scores, JD match, 6-second audit) and fix what you can.
-7. **Deliver** the .docx (and extras for the output mode), then the report.
+5. **Set the page target** from the candidate's career length (see "Page length").
+6. **Draft** in the section order below, applying layout, language and ATS rules.
+7. **Fact-check every line against the source** (see "Fact-check pass"). Do this before scoring; it is the step that stops invention.
+8. **Run the checks** (scores, JD match, 6-second audit) and fix what you can.
+9. **Deliver** the .docx (and extras for the output mode), then the report, ending with **Questions for you**.
 
 ## Output modes
 
 | Mode | Trigger | Report after the CV |
 |---|---|---|
-| Standard (default) | Any CV request | ATS score and Quality score (rubric lines), shortfall list if either is below 95, JD match % with missing must-haves, bullet sourcing per role, 6-second audit score plus every "No" and its fix. Aim for one screen. |
+| Standard (default) | Any CV request | ATS score and Quality score (rubric lines), shortfall list if either is below 95, JD match % with missing must-haves, bullet sourcing per role, 6-second audit score plus every "No" and its fix, fact-check result, Questions for you. Aim for one screen. |
 | Full report | "full review" / `/fullreport` | Standard plus recruiter review, hiring-manager scan, peer benchmark and full 20-point audit. |
 | Attach-CV | `/attachcv`, or criteria-scored roles where a CV is attached | Standard plus a criteria-to-evidence map and seniority calibration line. |
 | Workday | Workday link (`myworkdayjobs.com`, `myworkdaysite.com`) or user says so | Standard plus .docx, .pdf and .txt set (`references/workday-and-public-sector.md`). |
@@ -47,21 +62,36 @@ Name block > Headline > Contact line > Professional Summary > Core Competencies 
 
 Core Competencies sit above Key Achievements so the top skills are visible in the top half of page 1.
 
+**Career changers and graduates:** when the candidate's strongest evidence for this role comes from projects, labs, study or volunteering rather than jobs, put a **Projects** (or "Relevant Projects") section **above** Professional Experience, and keep past jobs honest: describe what was actually done, and draw out transferable skills without relabelling the work as the new field (a retail job doesn't become "security operations").
+
+**Key Achievements is optional.** Include it when the candidate has at least three strong, distinct results that would otherwise sit deep in the experience section (typically 5+ years or several roles). Leave it out for short careers, where it would only repeat the first bullets of the current role; that space is better spent on experience.
+
+## Page length
+
+The page target follows the candidate's career, because padding a short career is as damaging as cramming a long one:
+
+| Candidate | Target |
+|---|---|
+| 5+ years of relevant experience, or 3+ substantial roles | **Two full pages**, page two filled past halfway with real content |
+| Early career (under ~5 years, 1-2 roles, graduates, career changers with little relevant history) | **One full page.** Go to two only if genuine content truly fills past halfway on page two |
+
+Never pad to reach a target and never shrink type below 10.5pt to hit one. If content lands between targets (one page plus a few lines), cut to one page rather than leave a near-empty second page. Warn before going to three pages. State the page target and why in the report.
+
 **Default design** (use unless the user provides a template): A4, ~1.8 cm margins, Calibri, name 18pt bold navy (1F3864) centred, headline 11pt bold centred, contact 9.5pt grey (404040) centred, section headings 11.5pt bold navy capitals with a thin bottom-border rule, body 10.5pt justified, line spacing ~1.05, plain • bullets with a hanging indent. No headers or footers. Body never below 10.5pt; cut words instead.
 
 **Layout rules and why:**
-- **Exactly two pages, page two filled past halfway** with real content. Warn before going to three; never pad to reach the fill.
+- **Page length** follows the table above: two full pages for experienced candidates, one full page for early career. Never pad.
 - **Single-column body.** ATS parsers read left to right, top to bottom; columns scramble the order. The one exception is a borderless two-column Core Competencies list where every cell is a self-contained keyword, so it still reads correctly row by row.
 - **No text boxes, graphics, icons, photos or visible table borders.** They either vanish or turn into garbage on extraction.
 - **No italics in Professional Experience, no em-dashes anywhere** (use a hyphen or restructure). Em-dashes are a common AI tell to UK recruiters.
 - **Reverse chronological, current role first.** Flag any reordering or omitted role to the user with the reason; never do it silently.
 - **Education:** degree, subject, institution, honours. No years needed.
-- **Headline** directly under the name: the advert's exact job title (only where the candidate's experience truthfully supports it) plus the two most relevant credentials, separated by spaced pipes, e.g. `Senior Project Manager | PMP | PRINCE2 Practitioner`.
+- **Headline** directly under the name: the advert's exact job title **only if the candidate has held that title or an equivalent one at the same level**, plus the two most relevant credentials, separated by spaced pipes, e.g. `Senior Project Manager | PMP | PRINCE2 Practitioner`. Otherwise use a skills-based headline built from the advert's keywords (Non-negotiable 2).
 - **Hyperlinks:** LinkedIn/portfolio URLs in the body, full URL as the display text (never a label like "LinkedIn"), built as a modern `w:hyperlink` element, not a `HYPERLINK` field code (some parsers print the field code as visible junk). Navy and underlined. Keep each URL unbroken on one line.
 - **Technical Skills:** 3-4 lines of `Category: tool, tool, tool` with bold category labels; advert tools first; only tools the candidate has confirmed.
 - **Certifications:** single-column plain list, full name with acronym in brackets and the awarding body, e.g. "Project Management Professional (PMP) - PMI". Order by relevance to the role unless the user has fixed an order.
 
-**Producing the file depends on the assistant you're running in.** If you can run code or have a document tool (a docx skill, python-docx, docx-js, a code interpreter), build the .docx to the spec above, then extract its text and run `scripts/check_cv_text.py` on it to catch em-dashes, banned words, US spellings, broken URLs and field-code artefacts. If you can't create files, output the CV as clean text in section order, with headings in capitals and every bullet starting "• ", so the user can paste it into a Word or Google Docs template; then do the same checks by reading the text yourself.
+**Producing the file depends on the assistant you're running in.** If you can run code, use the bundled builder rather than writing layout code: put the CV content in a JSON file shaped like the example in `references/example-cv-data.md`, then run `node scripts/build_cv.js cv.json Firstname_Lastname_CV_Role.docx` (needs `npm install docx` if missing). It produces the default design above, with real hyperlinks, a borderless competencies table and plain bullets. If node isn't available but another document tool is (python-docx, a docx skill), build to the same spec. Then extract the text and run `scripts/check_cv_text.py` on it to catch em-dashes, banned words, US spellings, broken URLs and field-code artefacts, and check the page count against the page target. If you can't create files, output the CV as clean text in section order, with headings in capitals and every bullet starting "• ", so the user can paste it into a Word or Google Docs template; then do the same checks by reading the text yourself.
 
 ## Professional Summary
 
@@ -84,6 +114,39 @@ Use pounds sterling for UK CVs.
 
 **Language rules:** UK English (organisation, optimise, programme, licence). Active voice. Every bullet starts with a strong, specific verb. Banned words and phrases are listed in `references/banned-words.md`; rewrite rather than swap synonyms.
 
+## Fact-check pass (mandatory, before scoring)
+
+Turning a weak line ("Worked with housing officers on void reporting") into a strong one creates a pull to add detail that sounds plausible but was never said: an extra tool, a method ("agreeing fixes with system owners"), a collaborator, a scale. Testing showed this happens even when the writer knows the rule, so check deliberately rather than trusting the draft.
+
+Go through the draft line by line, including the summary, competencies and Technical Skills, and for every claim ask: **where in the candidate's material, or in what they told me, does this come from?**
+
+- **Traceable** (said, or a plain rewording of what was said): keep.
+- **Not traceable** (a tool, number, method, outcome, collaborator, scope or responsibility that isn't in the source): remove it, or reduce the line to what the source supports, and turn the gap into a question for the candidate.
+- **Reasonable inference** (for example, "ahead of a CRM migration" implies the data was prepared for go-live): keep only if a recruiter asking "what did you mean by that?" would get the same answer from the candidate; otherwise ask.
+
+Tools and skills are the most common slip: list only tools the candidate named. Don't add a tool because the advert wants it.
+
+**Show it as a table in the report**, one row per experience bullet plus one row each for the summary, competencies and Technical Skills:
+
+| CV line (short) | Source (quote or paraphrase from the candidate's material) | Status |
+|---|---|---|
+| Automated monthly KPI report, 3 days to 4 hours | "Automated the monthly KPI report in SQL and Python, cutting prep time from 3 days to 4 hours" | Traceable |
+| Data quality checks on housing system | "Responsible for data quality checks on the housing management system" | Traceable (reworded) |
+| Competency: Benefits Realisation | none | Removed, asked in Q3 |
+
+A row with no source must be removed or changed before delivery. The table is the evidence that the check was done; "no unsupported content was added" on its own is not acceptable. In a long CV you may group bullets from the same source line, but every claim must be covered.
+
+## Questions for you (end of every report)
+
+Finish with a short numbered list of questions whose answers would make the CV stronger, most valuable first:
+
+- missing metrics for bullets without a number ("How many homes did the void reporting cover, and how often was it produced?")
+- what exactly the candidate did where the source is vague ("What was your part in building the forecasting model?")
+- evidence for advert must-haves the CV can't yet show ("The advert asks for data modelling. Can you describe a model you built?")
+- anything removed in the fact-check that might be true
+
+Keep it to the questions that matter (usually 3-7). Once answered, update the CV.
+
 ## Bullet sourcing (stops CVs shrinking over time)
 
 Build the candidate pool from **all** stored material for each role: master CV, past tailored CVs, bullet libraries, notes. Never draft from the most recent CV alone; that is what makes the same five bullets reappear and slowly shrink.
@@ -91,11 +154,36 @@ Build the candidate pool from **all** stored material for each role: master CV, 
 - **Select by relevance to this advert,** most relevant first within each role. Two different adverts should produce visibly different experience sections. Keyword-tune wording to mirror the advert; never change facts, figures or scope.
 - **No automatic bullets** except any the user has marked as standing content.
 - **No stub bullets.** Each is a complete XYZ statement, usually 1.5-2 lines. If detail genuinely doesn't exist, ask for it rather than shipping "Managed stakeholders."
-- **Bullet floors** (inside the two-page limit): most recent/relevant role 6-8; second role 4-6; older roles 3-4. If the page forces a role below its floor, trim elsewhere first and flag it.
+- **Bullet floors** scale with the page target. Two-page CVs: most recent/relevant role 6-8; second role 4-6; older roles 3-4. One-page CVs: current role 4-6; earlier roles 2-4. These are targets for real content, never quotas: if the candidate's material only supports fewer, use what is real, flag the role as thin, and ask for more detail in Questions for you. If the page forces a role below its floor, trim elsewhere first and flag it.
 - **Team-level figures** stay team-level: "oversaw" or "tracked", never upgraded to "delivered".
 - **Key Achievements** are ranked by relevance to the advert, not by date or size.
 
 ## Checks before delivery
+
+**Use this report template** after the CV, in this order, so nothing is skipped (Standard mode; Full report adds the extra sections):
+
+```
+PAGE TARGET: [one/two] pages, because [career length reason]
+ADVERT ALSO ASKS FOR: [supporting statement / cover letter / nothing]
+
+ATS SCORE: [total]/100
+  Hard-skill keywords   [x]/35  (missing: ...)
+  Job title match       [x]/15
+  Section parsing       [x]/15
+  Contact and links     [x]/10
+  Dates and structure   [x]/10
+  Keyword placement     [x]/10
+  File hygiene          [x]/5
+QUALITY SCORE: [total]/100
+  Quantified impact [x]/25 | Relevance of top content [x]/20 | Summary [x]/15
+  Writing quality [x]/15 | Seniority calibration [x]/10 | Layout and page fill [x]/10 | Credibility [x]/5
+JD MATCH: [x]%  (cap 85% if a must-have has no evidence; name it)
+SHORTFALLS (if any score < 95): reason - points - fix
+6-SECOND SCAN AUDIT: [x]/20  (list all 20 checks by number, Yes/No; fix for every No)
+BULLET SOURCING: per role, bullets available / used / left out and why
+FACT-CHECK TABLE: (see Fact-check pass)
+QUESTIONS FOR YOU: 1. ... 2. ...
+```
 
 Calculate (don't estimate) using `references/scoring-and-audits.md`:
 
@@ -121,6 +209,12 @@ Where a target can't be reached without inventing content, say so plainly, name 
 
 If the user attaches a CV template, its visual design (fonts, colours, rules, spacing, alignment) governs. Follow it exactly and don't "improve" it. Where a template element would break ATS parsing (columns, text boxes, content in headers/footers, graphics as content), flag the specific conflict, state the likely ATS cost, and ask how to proceed. Afterwards, state which template was used and anything that couldn't be reproduced.
 
+## Workday plain-text version (summary)
+
+When the advert or link shows Workday, produce a .txt (or a plain-text block) alongside the CV with identical wording, and: every bullet starts with "• " (bullet and one space); one bullet per line; section headings in capitals on their own lines; for each role, **Job Title, Company, Location and Dates each on its own line** above the bullets; no markdown, tabs or columns. Full rules: `references/workday-and-public-sector.md`.
+
+Don't write extra application answers (for example "Why are you interested?") unless asked. If you do, mark any statement about the candidate's motives or feelings "[CONFIRM: ...]", as the cover letter skill does.
+
 ## File naming
 
 `Firstname_Lastname_CV_[Role].docx` (plus `.pdf` and `.txt` for Workday).
@@ -132,8 +226,8 @@ If the user attaches a CV template, its visual design (fonts, colours, rules, sp
 - `references/scoring-and-audits.md` - ATS/Quality/JD rubrics, 6-second audit, recruiter and hiring-manager reviews, peer benchmark
 - `references/workday-and-public-sector.md` - Workday .txt rules, attach-CV method, NHS and Civil Service notes
 - `references/banned-words.md` - words and phrases to rewrite
+- `scripts/build_cv.js` - build the .docx from JSON: `node scripts/build_cv.js cv.json out.docx` (example data in `references/example-cv-data.md`)
 - `scripts/check_cv_text.py` - lint extracted CV text: `python scripts/check_cv_text.py cv.txt [--url URL ...]`
-
 
 ---
 
@@ -155,7 +249,6 @@ Rewrite the sentence rather than swapping in a synonym. These read as filler, cl
 ## Common US-to-UK spellings
 
 organization → organisation; optimize → optimise; program (non-software) → programme; color → colour; center → centre; analyze → analyse; license (noun) → licence; defense → defence; prioritize → prioritise; utilize → use.
-
 
 ---
 
@@ -235,6 +328,84 @@ With full citation or one-line description, and which role types they suit.
 - Default credentials for the headline
 - Anything never to mention
 
+---
+
+<!-- from references/example-cv-data.md -->
+# Example CV data for build_cv.js
+
+A fictional example of the JSON that `scripts/build_cv.js` reads. Copy the block below into a file named `cv.json`, replace every value with the real candidate's facts, then run:
+
+```
+node scripts/build_cv.js cv.json Firstname_Lastname_CV_Role.docx
+```
+
+Optional keys: links, competencies, achievements, education, certifications, skills, publications, projects. Omit a key to leave that section out. `achievements` is shown only for its shape; leave it out for early-career CVs where it would repeat the experience bullets. Keys starting with "_" are ignored.
+
+```json
+{
+  "name": "Jordan Ellis",
+  "headline": "Data Analyst | Microsoft Certified: Power BI Data Analyst Associate (PL-300) | BSc Mathematics",
+  "contact": "Manchester, UK | 07700 900123 | jordan.ellis@example.com",
+  "links": [
+    "https://www.linkedin.com/in/jordan-ellis-example"
+  ],
+  "summary": "PL-300 certified Data Analyst with 4+ years building Power BI dashboards, SQL and Python reporting automation and data quality checks in the regulated housing sector. Cut a monthly KPI report from 3 days to 4 hours through automation, and cleaned data for 18,000 homes ahead of a CRM migration. Turns data into clear reporting for non-technical managers and operational teams.",
+  "competencies": [
+    "SQL",
+    "Power BI and DAX",
+    "Data Modelling",
+    "Data Quality Checks",
+    "Reporting Automation",
+    "Python (pandas)",
+    "Stakeholder Engagement",
+    "KPI Dashboards",
+    "Data Cleansing and Migration",
+    "Excel Reporting"
+  ],
+  "achievements": [
+    "Automated the monthly KPI report with SQL and Python, cutting preparation time from 3 days to 4 hours each month."
+  ],
+  "experience": [
+    {
+      "title": "Data Analyst",
+      "org": "Northbridge Housing Group",
+      "location": "Manchester, UK",
+      "dates": "March 2023 - Present",
+      "bullets": [
+        "Automated the monthly KPI report using SQL and Python, cutting preparation time from 3 days to 4 hours and freeing analyst time for deeper analysis.",
+        "Built and maintain Power BI dashboards for repairs performance, used by 12 managers to monitor KPIs and target operational improvements.",
+        "Cleaned and validated tenant data for 18,000 homes ahead of a CRM migration, resolving errors before go-live so the new system started from an accurate dataset.",
+        "Carry out data quality checks on the housing management system, keeping the data behind repairs and KPI reporting reliable for managers.",
+        "Work with housing officers on void property reporting, turning the data into regular reports for the teams managing empty homes."
+      ]
+    },
+    {
+      "title": "Reporting Assistant",
+      "org": "Pennine Retail Ltd",
+      "location": "Bolton, UK",
+      "dates": "July 2021 - February 2023",
+      "bullets": [
+        "Produced weekly Excel sales reports covering 40 stores, giving regional managers a consistent view of store performance.",
+        "Contributed to building a stock forecasting model for the retail business, supporting stock planning across the store estate.",
+        "Answered ad hoc data requests from regional managers, turning their questions into clear, accurate figures for decisions."
+      ]
+    }
+  ],
+  "education": [
+    "BSc Mathematics, University of Leeds - 2:1"
+  ],
+  "certifications": [
+    "Microsoft Certified: Power BI Data Analyst Associate (PL-300) - Microsoft",
+    "Google Data Analytics Professional Certificate - Google"
+  ],
+  "skills": {
+    "Data and Reporting": "SQL, Power BI, DAX, Excel",
+    "Programming": "Python (pandas), Git",
+    "Platforms": "Azure Data Factory (basic)",
+    "Methods": "Data modelling, data quality checks, report automation, KPI dashboards"
+  }
+}
+```
 
 ---
 
@@ -297,7 +468,6 @@ If no preset fits, build one on the fly: pull the 8-10 most repeated skills from
 - **Project manager:** lead with delivery, budget, schedule and team scale.
 - **Senior / programme / head of:** lead with portfolio value, team size, stakeholder seniority (board, regulator, executive) and governance.
 
-
 ---
 
 <!-- from references/scoring-and-audits.md -->
@@ -312,7 +482,7 @@ Scores are calculated, not estimated. Show the line-by-line points every time.
 | Component | Pts | Full marks when |
 |---|---|---|
 | Hard-skill keyword coverage | 35 | Every must-have keyword and tool in the advert appears at least once in its exact advert phrasing; pro rata per missing must-have |
-| Job title match | 15 | Advert's exact title in the headline, truthfully supported by a held title or scope |
+| Job title match | 15 | Advert's exact title in the headline, supported by a held title at that level. If the title isn't held, a skills-based headline with the advert's key terms scores up to 10: never claim an unheld title to gain points |
 | Section parsing | 15 | Standard headings, single-column body, no text boxes, headers/footers, images or field codes |
 | Contact and links | 10 | Name, phone, email, town and full-URL hyperlinks in the body, unbroken |
 | Dates and structure | 10 | Every role has title, organisation, location and "Month YYYY - Month YYYY"; reverse chronological |
@@ -323,13 +493,13 @@ Scores are calculated, not estimated. Show the line-by-line points every time.
 
 | Component | Pts | Full marks when |
 |---|---|---|
-| Quantified impact | 25 | 70%+ of experience bullets and every Key Achievement carry a genuine metric |
-| Relevance of top content | 20 | First two bullets of each role and Key Achievement 1 map to the advert's top requirements |
+| Quantified impact | 25 | 70%+ of experience bullets (and every Key Achievement, if used) carry a genuine metric |
+| Relevance of top content | 20 | First two bullets of each role (and Key Achievement 1, if used) map to the advert's top requirements |
 | Summary power statement | 15 | Opens with who/what/why-for-this-role, mirrors advert language, 3-4 lines, no filler |
 | Writing quality | 15 | XYZ structure, strong verbs, no banned words, no stubs, UK English, no em-dashes |
 | Seniority calibration | 10 | Budget, team, stakeholder and scale pitched to the advertised level |
-| Layout and page fill | 10 | Exactly 2 pages, page two filled past halfway, consistent formatting |
-| Credibility | 5 | Every figure traceable to the candidate's confirmed record |
+| Layout and page fill | 10 | Meets the page target for the candidate's career (one full page early career; two pages with page two past halfway for experienced), no padding, consistent formatting |
+| Credibility | 5 | Fact-check pass done: every claim, tool and figure traceable to the candidate's material; nothing invented |
 
 **Below 95 on either score:** list each reason (one per line), points lost, and the exact fix with before/after. Biggest drag first; the deductions must add up to the full gap.
 
@@ -353,11 +523,11 @@ Adapted from "Would your CV survive a recruiter's 6-second scan?" by The Introve
 5. Job titles in recognised industry language? (Never rename a real title silently; if unclear, propose a descriptor for the candidate to confirm.)
 6. First two bullets of each role map to the advert's top requirements and show impact, not tasks?
 7. Irrelevant experience minimised, and any omission flagged?
-8. Most recent role is the strongest section (recruiters spend ~70% of the scan there)?
+8. Most recent role is the strongest section (recruiters spend ~70% of the scan there)? For a thin role, real content only; flag it and ask rather than padding.
 
 **Step 3 - Impact**
 9. Every bullet starts with a strong verb (no "Responsible for", "Helped", "Worked on")?
-10. 70%+ of bullets and every Key Achievement carry a genuine number?
+10. 70%+ of bullets (and every Key Achievement, if used) carry a genuine number?
 11. Every bullet proves value rather than listing a duty?
 12. Progression or growing scale visible across roles?
 
@@ -370,7 +540,7 @@ Adapted from "Would your CV survive a recruiter's 6-second scan?" by The Introve
 **Step 5 - "Would I call you?"**
 17. Looks like a safe hire (credentials prominent, history clear)?
 18. JD match 90%+?
-19. Top third of page 1 alone answers "why this person for this role"?
+19. Top third of page 1 alone (headline, summary, competencies, and Key Achievement 1 if used) answers "why this person for this role"?
 20. Would it beat the other 15 CVs open on the desk (peer benchmark verdict Yes)?
 
 **Bands:** 16-20 Strong; 11-15 Average; 0-10 Filtered out. Standard is 20/20. Fix every No before delivery; where a fix needs information only the candidate holds, flag it and say exactly what's needed. Never turn a No into a Yes by inventing content.
@@ -396,7 +566,6 @@ Rate each dimension Above / At / Below with one line of evidence: title alignmen
 **Using results:** At/Above - make the strength more visible (summary, top bullets, Key Achievement 1). Below because of presentation - fix it. Below because of a genuine gap - never write it into the CV; report it with honest mitigation (cover letter, interview, certification, portfolio project).
 
 **Report:** role and level benchmarked + sources; the dimension table; top three differentiators and where each now appears; top three gaps with mitigation; verdict "Would this CV beat the other 15 on the desk?" Yes/No with reason.
-
 
 ---
 
@@ -438,5 +607,81 @@ Output: the map, the seniority line, and a one-line verdict on whether every mus
 
 The employer's own format may replace or supplement the CV. Follow the advert exactly, including word and character limits; ask for any limit not stated.
 
+**Honesty in statements:** every sentence about what the candidate did must trace to their CV or what they've told you. Statements tempt padding ("managed the full lifecycle from business case to closure", "worked in Agile environments") because each criterion seems to need a full paragraph. Where evidence for a criterion is thin, say so plainly and offer the nearest transferable evidence ("I haven't worked in a clinical setting; at the council I explained technical changes to councillors and service managers"), then ask the candidate whether they have more. A short, honest answer to a criterion scores better at interview than a padded one.
+
 - **NHS Jobs / Trac:** map the supporting statement point by point to the person specification, essential criteria first then desirable, using the criterion wording as signposts so shortlisters can tick each one. Reflect NHS Constitution values only where genuinely evidenced.
 - **Civil Service Success Profiles:** behaviour statements in STAR (Situation, Task, Action, Result), weighted towards Action and Result, within the limit (commonly 250 words). Personal statements map to the essential criteria and are pitched to the grade (EO, HEO, SEO, Grade 7). Use DDaT Capability Framework language for digital, data and technology roles.
+
+---
+
+<!-- from scripts/build_cv.js (run with node if you can execute code) -->
+```javascript
+#!/usr/bin/env node
+// Build an ATS-safe UK CV (.docx) from a JSON file, to the uk-cv-builder default design.
+// Usage: node build_cv.js cv.json out.docx      (needs: npm install docx)
+// JSON shape: see references/example-cv-data.md. Keys starting with "_" are ignored.
+const fs = require('fs');
+const { Document, Packer, Paragraph, TextRun, AlignmentType, LevelFormat, ExternalHyperlink,
+  BorderStyle, Table, TableRow, TableCell, WidthType } = require('docx');
+
+const [, , inPath, outPath] = process.argv;
+if (!inPath || !outPath) { console.error('Usage: node build_cv.js cv.json out.docx'); process.exit(1); }
+const cv = JSON.parse(fs.readFileSync(inPath, 'utf8'));
+
+const NAVY = '1F3864', GREY = '404040', F = 'Calibri';
+const t = (x, o = {}) => new TextRun({ text: x, font: F, size: 21, ...o });
+const P = ch => new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { after: 60, line: 252 }, children: Array.isArray(ch) ? ch : [t(ch)] });
+const H = x => new Paragraph({ spacing: { before: 160, after: 80 }, keepNext: true,
+  border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: NAVY, space: 1 } },
+  children: [new TextRun({ text: x.toUpperCase(), font: F, size: 23, bold: true, color: NAVY })] });
+const B = x => new Paragraph({ numbering: { reference: 'b', level: 0 }, alignment: AlignmentType.JUSTIFIED,
+  spacing: { after: 40, line: 252 }, children: Array.isArray(x) ? x : [t(x)] });
+const link = u => new ExternalHyperlink({ link: u, children: [new TextRun({ text: u, font: F, size: 19, color: NAVY, underline: {} })] });
+const none = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+const nb = { top: none, bottom: none, left: none, right: none };
+
+const W = 9860, half = W / 2;
+const compTable = items => {
+  const rows = [];
+  for (let i = 0; i < items.length; i += 2) {
+    const cell = x => new TableCell({ width: { size: half, type: WidthType.DXA }, borders: nb, children: x ? [B(x)] : [new Paragraph('')] });
+    rows.push(new TableRow({ children: [cell(items[i]), cell(items[i + 1])] }));
+  }
+  return new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [half, half],
+    borders: { ...nb, insideHorizontal: none, insideVertical: none }, rows });
+};
+
+const kids = [
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 20 }, children: [new TextRun({ text: cv.name, font: F, size: 36, bold: true, color: NAVY })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 20 }, children: [t(cv.headline, { bold: true, size: 22 })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0 }, children: [t(cv.contact, { size: 19, color: GREY })] }),
+];
+if (cv.links && cv.links.length) {
+  const ch = [];
+  cv.links.forEach((u, i) => { if (i) ch.push(new TextRun({ text: ' | ', font: F, size: 19, color: GREY })); ch.push(link(u)); });
+  kids.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: ch }));
+}
+kids.push(H('Professional Summary'), P(cv.summary));
+if (cv.competencies) kids.push(H('Core Competencies'), compTable(cv.competencies));
+if (cv.achievements) { kids.push(H('Key Achievements')); cv.achievements.forEach(a => kids.push(B(a))); }
+kids.push(H('Professional Experience'));
+for (const r of cv.experience) {
+  kids.push(new Paragraph({ spacing: { before: 120, after: 0 }, keepNext: true,
+    children: [t(`${r.title} | ${r.org}`, { bold: true }), t(`  |  ${r.location}  |  ${r.dates}`)] }));
+  if (r.intro) kids.push(new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { after: 40 }, keepNext: true, children: [t(r.intro, { color: GREY, size: 20 })] }));
+  r.bullets.forEach(b => kids.push(B(b)));
+}
+const list = (title, items) => { if (items && items.length) { kids.push(H(title)); items.forEach(i => kids.push(B(i))); } };
+list('Education', cv.education);
+list('Certifications', cv.certifications);
+if (cv.skills) { kids.push(H('Technical Skills')); for (const [k, v] of Object.entries(cv.skills)) kids.push(P([t(k + ': ', { bold: true }), t(v)])); }
+list('Publications', cv.publications);
+list('Projects', cv.projects);
+
+const doc = new Document({
+  numbering: { config: [{ reference: 'b', levels: [{ level: 0, format: LevelFormat.BULLET, text: '•', alignment: AlignmentType.LEFT,
+    style: { run: { font: F }, paragraph: { indent: { left: 284, hanging: 284 } } } }] }] },
+  sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1020, bottom: 1020, left: 1020, right: 1020 } } }, children: kids }],
+});
+Packer.toBuffer(doc).then(b => { fs.writeFileSync(outPath, b); console.log('Wrote', outPath); });
+```

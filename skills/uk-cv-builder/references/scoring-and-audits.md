@@ -9,7 +9,7 @@ Scores are calculated, not estimated. Show the line-by-line points every time.
 | Component | Pts | Full marks when |
 |---|---|---|
 | Hard-skill keyword coverage | 35 | Every must-have keyword and tool in the advert appears at least once in its exact advert phrasing; pro rata per missing must-have |
-| Job title match | 15 | Advert's exact title in the headline, truthfully supported by a held title or scope |
+| Job title match | 15 | Advert's exact title in the headline, supported by a held title at that level. If the title isn't held, a skills-based headline with the advert's key terms scores up to 10: never claim an unheld title to gain points |
 | Section parsing | 15 | Standard headings, single-column body, no text boxes, headers/footers, images or field codes |
 | Contact and links | 10 | Name, phone, email, town and full-URL hyperlinks in the body, unbroken |
 | Dates and structure | 10 | Every role has title, organisation, location and "Month YYYY - Month YYYY"; reverse chronological |
@@ -20,13 +20,13 @@ Scores are calculated, not estimated. Show the line-by-line points every time.
 
 | Component | Pts | Full marks when |
 |---|---|---|
-| Quantified impact | 25 | 70%+ of experience bullets and every Key Achievement carry a genuine metric |
-| Relevance of top content | 20 | First two bullets of each role and Key Achievement 1 map to the advert's top requirements |
+| Quantified impact | 25 | 70%+ of experience bullets (and every Key Achievement, if used) carry a genuine metric |
+| Relevance of top content | 20 | First two bullets of each role (and Key Achievement 1, if used) map to the advert's top requirements |
 | Summary power statement | 15 | Opens with who/what/why-for-this-role, mirrors advert language, 3-4 lines, no filler |
 | Writing quality | 15 | XYZ structure, strong verbs, no banned words, no stubs, UK English, no em-dashes |
 | Seniority calibration | 10 | Budget, team, stakeholder and scale pitched to the advertised level |
-| Layout and page fill | 10 | Exactly 2 pages, page two filled past halfway, consistent formatting |
-| Credibility | 5 | Every figure traceable to the candidate's confirmed record |
+| Layout and page fill | 10 | Meets the page target for the candidate's career (one full page early career; two pages with page two past halfway for experienced), no padding, consistent formatting |
+| Credibility | 5 | Fact-check pass done: every claim, tool and figure traceable to the candidate's material; nothing invented |
 
 **Below 95 on either score:** list each reason (one per line), points lost, and the exact fix with before/after. Biggest drag first; the deductions must add up to the full gap.
 
@@ -50,11 +50,11 @@ Adapted from "Would your CV survive a recruiter's 6-second scan?" by The Introve
 5. Job titles in recognised industry language? (Never rename a real title silently; if unclear, propose a descriptor for the candidate to confirm.)
 6. First two bullets of each role map to the advert's top requirements and show impact, not tasks?
 7. Irrelevant experience minimised, and any omission flagged?
-8. Most recent role is the strongest section (recruiters spend ~70% of the scan there)?
+8. Most recent role is the strongest section (recruiters spend ~70% of the scan there)? For a thin role, real content only; flag it and ask rather than padding.
 
 **Step 3 - Impact**
 9. Every bullet starts with a strong verb (no "Responsible for", "Helped", "Worked on")?
-10. 70%+ of bullets and every Key Achievement carry a genuine number?
+10. 70%+ of bullets (and every Key Achievement, if used) carry a genuine number?
 11. Every bullet proves value rather than listing a duty?
 12. Progression or growing scale visible across roles?
 
@@ -67,7 +67,7 @@ Adapted from "Would your CV survive a recruiter's 6-second scan?" by The Introve
 **Step 5 - "Would I call you?"**
 17. Looks like a safe hire (credentials prominent, history clear)?
 18. JD match 90%+?
-19. Top third of page 1 alone answers "why this person for this role"?
+19. Top third of page 1 alone (headline, summary, competencies, and Key Achievement 1 if used) answers "why this person for this role"?
 20. Would it beat the other 15 CVs open on the desk (peer benchmark verdict Yes)?
 
 **Bands:** 16-20 Strong; 11-15 Average; 0-10 Filtered out. Standard is 20/20. Fix every No before delivery; where a fix needs information only the candidate holds, flag it and say exactly what's needed. Never turn a No into a Yes by inventing content.

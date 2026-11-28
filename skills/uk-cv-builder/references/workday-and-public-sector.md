@@ -35,5 +35,7 @@ Output: the map, the seniority line, and a one-line verdict on whether every mus
 
 The employer's own format may replace or supplement the CV. Follow the advert exactly, including word and character limits; ask for any limit not stated.
 
+**Honesty in statements:** every sentence about what the candidate did must trace to their CV or what they've told you. Statements tempt padding ("managed the full lifecycle from business case to closure", "worked in Agile environments") because each criterion seems to need a full paragraph. Where evidence for a criterion is thin, say so plainly and offer the nearest transferable evidence ("I haven't worked in a clinical setting; at the council I explained technical changes to councillors and service managers"), then ask the candidate whether they have more. A short, honest answer to a criterion scores better at interview than a padded one.
+
 - **NHS Jobs / Trac:** map the supporting statement point by point to the person specification, essential criteria first then desirable, using the criterion wording as signposts so shortlisters can tick each one. Reflect NHS Constitution values only where genuinely evidenced.
 - **Civil Service Success Profiles:** behaviour statements in STAR (Situation, Task, Action, Result), weighted towards Action and Result, within the limit (commonly 250 words). Personal statements map to the essential criteria and are pitched to the grade (EO, HEO, SEO, Grade 7). Use DDaT Capability Framework language for digital, data and technology roles.

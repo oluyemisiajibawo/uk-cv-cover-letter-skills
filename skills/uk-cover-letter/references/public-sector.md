@@ -1,5 +1,7 @@
 # UK public sector statements
 
+**Honesty first:** statements invite padding because each criterion seems to need a full paragraph. Every sentence about the candidate must trace to their CV or their own words: no added lifecycle stages, methods, frameworks or responsibilities. Where evidence for a criterion is thin, say so and give the nearest honest evidence, then list it under "Please confirm or change" so the candidate can add more. A certificate is not experience: AgilePM Foundation shows knowledge of Agile, not delivery in Agile teams, unless the candidate says so.
+
 Follow the advert's instructions exactly, including word and character limits. Ask for any limit not stated rather than guessing.
 
 ## NHS Jobs / Trac - supporting information
